@@ -73,4 +73,10 @@ extension `Log.Handler Tests`.Test.Unit {
         #expect(record.metadata["free"] == .dictionary(["bytes": .string("1024")]))
         #expect(record.location == location)
     }
+
+    @Test
+    func `A dictionary literal with a repeated key keeps the last value`() {
+        let value = Log.Value(dictionaryLiteral: ("attempt", "1"), ("attempt", "2"))
+        #expect(value == .dictionary(["attempt": .string("2")]))
+    }
 }
