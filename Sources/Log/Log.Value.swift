@@ -1,6 +1,6 @@
 extension Log {
 
-    public indirect enum Value: Sendable, Hashable {
+    public enum Value: Sendable, Hashable {
         case string(Swift::String)
         case array([Value])
         case dictionary(Metadata)
