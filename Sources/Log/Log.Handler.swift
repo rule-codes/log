@@ -1,3 +1,4 @@
+public import Path
 public import Source
 public import Text
 
@@ -17,9 +18,7 @@ extension Log.Handler {
         _ message: Swift::String,
         metadata: Log.Metadata = [:],
         fileID: Swift::String = #fileID,
-        // swift-linter:disable:next raw concept
-        // REASON: The compiler's #filePath text, carried verbatim into Source.Location, which owns it.
-        filePath: Swift::String = #filePath,
+        filePath: Path = #filePath,
         line: Text.Line.Number = #line,
         column: Text.Line.Column = #column
     ) {
