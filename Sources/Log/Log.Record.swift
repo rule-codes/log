@@ -8,6 +8,8 @@ extension Log {
 
         public let message: Swift::String
 
+        public let error: Failure?
+
         public let metadata: Metadata
 
         public let location: Source.Location
@@ -16,11 +18,13 @@ extension Log {
         public init(
             level: Level,
             message: Swift::String,
+            error: (any Swift::Error)? = nil,
             metadata: Metadata = [:],
             location: Source.Location
         ) {
             self.level = level
             self.message = message
+            self.error = error.map(Failure.init)
             self.metadata = metadata
             self.location = location
         }

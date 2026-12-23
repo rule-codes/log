@@ -28,8 +28,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Log
 
 - `Log` (enum)
+- `Log.Failure` (struct)
 - `Log.Handler` (protocol)
 - `Log.Level` (enum)
+- `Log.Logger` (struct)
 - `Log.Metadata` (typealias)
 - `Log.Record` (struct)
 - `Log.Value` (enum)
