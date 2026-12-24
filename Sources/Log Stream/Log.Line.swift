@@ -22,10 +22,7 @@
     extension Log.Line {
 
         private static func text(of record: Log.Record, at instant: Time.Instant, place: Log.Place) -> Swift::String {
-            var text = IETF.RFC.`3339`.DateTime(
-                time: Calendar.Gregorian.Moment(instant),
-                precision: Cardinal(3 as UInt)
-            ).description
+            var text = stamp(instant)
             text += " "
             text += name(of: record.level)
             text += " "
@@ -45,6 +42,14 @@
                 quote(record.location.description, into: &text)
             }
             return text
+        }
+
+        private static func stamp(_ instant: Time.Instant) -> Swift::String {
+            do throws(IETF.RFC.`3339`.DateTime.Error) {
+                return try IETF.RFC.`3339`.DateTime(instant, precision: Cardinal(3 as UInt)).description
+            } catch {
+                return "@" + Swift::String(instant.seconds)
+            }
         }
 
         private static func name(of level: Log.Level) -> Swift::String {

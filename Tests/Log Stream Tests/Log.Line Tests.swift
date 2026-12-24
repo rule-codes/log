@@ -44,6 +44,13 @@
         }
 
         @Test
+        func `An instant outside the years 0 to 9999 is written as seconds, not as another date`() {
+            let instant = Time.Instant(secondsSinceUnixEpoch: 253_402_300_800)
+            let line = Log.Line(`Log.Line Tests`.record(), at: instant).text
+            #expect(line == "@253402300800 info \"started\"")
+        }
+
+        @Test
         func `Metadata by key, then the error, then the place`() {
             let record = `Log.Line Tests`.record(
                 .error,
