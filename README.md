@@ -2,7 +2,7 @@
 
 Use this package when a library writes log records and must not choose where they go.
 
-Class: atom.
+Class: composition.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
@@ -10,10 +10,16 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/log", branch: "main")`
 - `.product(name: "Log", package: "log")`
+- `.product(name: "Log Stream", package: "log")`, which needs `traits: ["Stream"]` on the `.package` line
 
 ## Products
 
 - `Log` (library)
+- `Log Stream` (library)
+
+## Traits
+
+- `Stream`
 
 ## Platforms
 
@@ -28,6 +34,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Log
 
 - `Log` (enum)
+- `Log.Broadcast` (struct)
 - `Log.Failure` (struct)
 - `Log.Handler` (protocol)
 - `Log.Level` (enum)
@@ -35,3 +42,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Log.Metadata` (typealias)
 - `Log.Record` (struct)
 - `Log.Value` (enum)
+
+### Log_Stream
+
+- `Log.Line` (struct)
+- `Log.Place` (enum)
+- `Log.Stream` (struct)
