@@ -20,6 +20,10 @@ let package = Package(
             name: "Log Stream",
             targets: ["Log Stream"]
         ),
+        .library(
+            name: "Log Test Support",
+            targets: ["Log Test Support"]
+        ),
     ],
     traits: [
         .trait(
@@ -172,6 +176,13 @@ let package = Package(
                 ),
             ]
         ),
+        .target(
+            name: "Log Test Support",
+            dependencies: [
+                .target(name: "Log")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Log Stream Tests",
             dependencies: [
@@ -184,6 +195,7 @@ let package = Package(
             name: "Log Tests",
             dependencies: [
                 .target(name: "Log"),
+                .target(name: "Log Test Support"),
                 .product(name: "Source", package: "source"),
             ]
         ),

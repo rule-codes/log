@@ -1,4 +1,5 @@
 import Log
+import Log_Test_Support
 import Source
 import Synchronization
 import Testing
@@ -32,5 +33,22 @@ extension `Log.Broadcast Tests` {
         for memory in [first, second] {
             #expect(memory.records.withLock { $0.map(\.message) } == ["one", "two"])
         }
+    }
+    @Test
+    func `A broadcast delivers each record to its handlers, once and in order`() {
+        let memory = `Log.Broadcast Tests`.Memory()
+        let records = ["one", "two"].map { message in
+            Log.Record(
+                level: .info,
+                message: message,
+                location: Source.Location(fileID: "Module/File.swift", filePath: "/File.swift", line: 1, column: 1)
+            )
+        }
+
+        #expect(
+            Log.Laws.delivers(records, to: Log.Broadcast(memory)) {
+                memory.records.withLock { $0 }
+            }
+        )
     }
 }
