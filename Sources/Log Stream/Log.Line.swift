@@ -46,7 +46,7 @@
 
         private static func stamp(_ instant: Time.Instant) -> Swift::String {
             do throws(IETF.RFC.`3339`.DateTime.Error) {
-                return try IETF.RFC.`3339`.DateTime(instant, precision: Cardinal(3 as UInt)).description
+                return try IETF.RFC.`3339`.DateTime(instant, precision: Cardinal(3)).description
             } catch {
                 return "@" + Swift::String(instant.seconds)
             }
