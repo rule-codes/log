@@ -10,8 +10,6 @@ struct `Log.Broadcast Tests` {}
 extension `Log.Broadcast Tests` {
 
     final class Memory: Log.Handler {
-        // swift-linter:disable:next lock without reason
-        // REASON: a handler takes records synchronously, on any thread, outside any actor.
         let records = Mutex<[Log.Record]>([])
 
         func take(_ record: Log.Record) {
